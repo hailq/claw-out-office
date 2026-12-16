@@ -56,6 +56,10 @@ main{margin:auto auto 48px;width:min(1000px,91%);border:4px solid;border-radius:
 .photoEditor .usePhoto{background:#ff6399}
 .photoEditor button:disabled{opacity:.45}
 .notice{margin-top:14px;font-weight:bold}
+.personas button[aria-pressed=true]{background:var(--pink)}
+.personas{gap:8px}.personas button{font-size:15px}
+.picker h1{font-size:clamp(30px,3vw,40px)}
+@media(max-width:760px){.personas button{font-size:14px}.celebrate .tag{bottom:4%}}
 </style><style>select,dialog{font: bold 16px Arial;color:inherit;background:white;border:2px solid;border-radius:12px;width:100%;padding:11px}
 dialog{max-width:420px;background:#fffaf0;box-shadow:4px 5px}
 dialog::backdrop{background:#211b2a80}
@@ -105,18 +109,18 @@ speaker();sound.onclick=()=>{muted=!muted;speaker();tone(550)}
 reset.innerHTML=svg(path('M4 5V11H10M4 11A8 8 0 1 1 6 18'))
 const colors=['#ffd966','#c5acff','#85dfd3','#ffa7bf']
 let photoBoss=null,photoHand=null
-function portraitPhoto(done,mood){
-let badge=done?'★':['💢','❗','💦','😰','💫'][mood]
+function portraitPhoto(done,mood,won){
+let badge=won?'':done?'★':['💢','❗','💦','😰','💫'][mood]
 return svg(`<g stroke-width="5">${path('M8 486Q13 355 95 339L200 303L305 339Q387 355 392 486Z','#414e7d')}${path('M111 325L200 469L289 325Z','#fff')}${path('M177 353L200 329L223 353L212 378L224 468H176L188 378Z','#ff5263')}
-<g transform="rotate(${mood%2?5:-4} 200 190)">
+<g transform="rotate(${won?0:mood%2?5:-4} 200 190)">
 <circle cx="200" cy="191" r="157" fill="#fffaf0"/>
 <image href="${photoBoss}" x="50" y="41" width="300" height="300"/>
 <circle cx="200" cy="191" r="150" stroke-width="3"/>
-<text x="288" y="99" font-size="62" stroke="none" fill="#ffdb50">${badge}</text></g></g>`,'0 0 400 466','portrait').replace('<svg ','<svg preserveAspectRatio="xMidYMax meet" ')
+<text x="288" y="99" font-size="62" stroke="none" fill="#ffdb50">${badge}</text></g>${won?'<g transform="translate(0 -40)">'+battleSmile()+'</g>':''}</g>`,'0 0 400 466','portrait').replace('<svg ','<svg preserveAspectRatio="xMidYMax meet" ')
 }
 function photoControls(hand){
 let used=hand?photoHand:photoBoss
-return `<div class="photoRow"><button class="upload small">${used?'Replace':'＋ Upload'} ${hand?'hand':'boss'} photo</button>${used?'<button class="forget small">Remove photo</button>':''}<input hidden type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-label="Choose photo"></div>`
+return `<div class="photoRow"><button class="upload small">${used?'Replace':'＋ Upload'} ${hand?'hand':roles[role].toLowerCase()} photo</button>${used?'<button class="forget small">Remove photo</button>':''}<input hidden type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-label="Choose photo"></div>`
 }
 function wirePhoto(hand){
 let input=$('.photoRow input')
@@ -150,8 +154,8 @@ ctx.putImageData(img,0,0)
 function photoEditor(src,hand){
 let modal=document.createElement('dialog')
 modal.className='photoEditor'
-modal.innerHTML=`<h2>${hand?'Create your hands':'Create your boss'}</h2>
-<p>${hand?'Use the back of one hand with fingers apart, pointing up. Mark the centers of your nails, starting with the pinky.':'Drag to center the face inside the circle. Adjust the zoom to fill the frame.'}</p>
+modal.innerHTML=`<h2>${hand?'Create your hands':'Create your '+roles[role].toLowerCase()}</h2>
+<p>${hand?'Use the back of one hand with fingers apart, pointing up. Mark the centers of your nails, starting with the pinky.':'Drag and zoom to line up the eyes and mouth with the guides for the final grin.'}</p>
 <canvas width="600" height="600"></canvas>
 <div class="row"><button class="turn small">↻ Rotate</button>${hand?'<button class="undo small">Undo point</button>':'<label>Zoom <input type="range" min="1" max="6" value="1" step=".01"></label>'}</div>
 <div class="notice" aria-live="polite"></div>
@@ -160,13 +164,20 @@ modal.innerHTML=`<h2>${hand?'Create your hands':'Create your boss'}</h2>
 document.body.append(modal);modal.onclose=()=>modal.remove()
 const canvas=modal.querySelector('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),note=$('.notice'),use=$('.usePhoto')
 let x=0,y=0,zoom=1,points=[],drag,generated
-function render(){
+function render(guides=true){
 let scale=(hand?Math.min:Math.max)(600/src.width,600/src.height)*zoom,w=src.width*scale,h=src.height*scale
 if(!hand){x=Math.max(300-w/2,Math.min(w/2-300,x));y=Math.max(300-h/2,Math.min(h/2-300,y))}
 ctx.clearRect(0,0,600,600);ctx.drawImage(src,300-w/2+x,300-h/2+y,w,h)
 if(!hand){
 comic(ctx,600,600)
 ctx.globalCompositeOperation='destination-in';ctx.beginPath();ctx.arc(300,300,300,0,Math.PI*2);ctx.fill();ctx.globalCompositeOperation='source-over'
+if(guides){
+ctx.save();ctx.setLineDash([10,6]);ctx.strokeStyle='white';ctx.lineWidth=4;ctx.shadowBlur=4;ctx.shadowColor='#211b2a'
+for(let [cx,cy,rx,ry] of [[186,264,56,28],[414,264,56,28],[300,428,92,26]]){
+ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);ctx.stroke()
+}
+ctx.restore()
+}
 return
 }
 use.disabled=true
@@ -199,7 +210,7 @@ let c=document.createElement('canvas');c.width=src.height;c.height=src.width;let
 $('.cancelPhoto').onclick=()=>modal.close()
 use.onclick=()=>{
 if(hand){photoHand={image:generated.image,tips:generated.tips};modal.close();studio()}
-else{photoBoss=canvas.toDataURL();modal.close();pick()}
+else{render(false);photoBoss=canvas.toDataURL();modal.close();pick()}
 }
 render();modal.showModal()
 }
@@ -238,25 +249,60 @@ let image=c.toDataURL()
 for(let [x,y,r] of tips){g.save();g.translate(x,y);g.rotate(r*Math.PI/180);g.beginPath();g.ellipse(0,-4,14,19,0,0,Math.PI*2);g.fillStyle='#ff6399';g.fill();g.strokeStyle='#211b2a';g.lineWidth=2;g.stroke();g.restore()}
 return {image,tips,preview:c}
 }
-function boss(i,mini=false,done=false,mood=0){
-if(!mini&&photoBoss&&i===id)return portraitPhoto(done,mood)
-let skin=['#ffb383','#bb7050','#ffd1a1','#e99366'][i],hair=['#493034','#2b2331','#eee4d8','#9e392a'][i],suit=['#394366','#763975','#377278','#494064'][i]
+function boss(i,mini=false,done=false,mood=0,won=false){
+if(!mini&&photoBoss&&i===id)return portraitPhoto(done,mood,won)
+let skin=['#ffb383','#bb7050','#ffd1a1','#e99366'][i],hair=['#493034','#2b2331','#eee4d8','#9e392a'][i],suit=[['#394366','#763975','#377278','#494064'],['#338176','#dc674b','#755cc0','#38779c'],['#263447','#54294b','#26483d','#322a42']][role][i]
 let pair=s=>s+'<g transform="translate(400 0) scale(-1 1)">'+s+'</g>'
 return svg(`<g stroke-width="5">`+(!mini&&!done?pair(path('M54 181L12 142L36 143L18 103L65 140L42 139Z','#ff617d')+path('M70 95L56 76Q30 82 33 58Q13 45 30 31Q44 20 54 34Q77 30 73 54L88 82L72 69L80 99Z','white')+path('M49 250L39 241M50 265L28 263')):'')+
 (i%2?oval(200,219,145,160,hair):'')+(i===1?oval(200,62,65,55,hair):'')+
-path('M8 486Q13 367 70 349L161 321H239L330 349Q387 367 392 486Z',suit)+path('M122 337L200 476L278 337L245 312H155Z','white')+ '<g transform="rotate('+mood*6+' 200 355)">'+path('M170 361L200 337L230 361L214 386L230 465H170L186 386Z','#ff5263')+'</g>'+pair(path('M93 343L143 322L200 476L95 407L128 387L81 378Z',suit)+path('M154 313L200 344L160 381L130 332Z','white')+oval(78,229,28,37,skin)+path('M65 220Q83 218 82 242'))+
+path('M8 486Q13 367 70 349L161 321H239L330 349Q387 367 392 486Z',suit)+path('M122 337L200 476L278 337L245 312H155Z','white')+ '<g transform="rotate('+(won?26:mood*6)+' 200 355)">'+path('M170 361L200 337L230 361L214 386L230 465H170L186 386Z','#ff5263')+'</g>'+pair(path('M93 343L143 322L200 476L95 407L128 387L81 378Z',suit)+path('M154 313L200 344L160 381L130 332Z','white')+oval(78,229,28,37,skin)+path('M65 220Q83 218 82 242'))+
 path('M81 209Q58 65 200 65Q342 65 319 209C355 307 276 348 200 348S45 307 81 209Z',skin)+
-'<g transform="rotate('+(-mood*3)+' 200 145) translate(0 '+(-mood*3)+')">'+['M79 216Q48 173 69 117L43 108L72 96L54 68Q107 80 146 53Q261 -8 290 83Q364 82 320 216L297 176L286 115Q255 151 154 144L185 121Q143 141 104 134L102 181Z','M78 208Q34 85 187 66Q352 44 322 209Q290 177 263 117Q179 183 83 169Z','M80 213L53 131L98 97L110 159Z M320 213L347 131L302 97L290 159Z','M79 228Q22 104 131 71Q277 4 323 147L322 218L290 156Q171 164 131 113Q123 165 79 179Z'].map((d,j)=>j===i?path(d,hair):'').join('')+
+'<g transform="rotate('+(won?-11:-mood*3)+' 200 145) translate(0 '+(won?-11:-mood*3)+')">'+['M79 216Q48 173 69 117L43 108L72 96L54 68Q107 80 146 53Q261 -8 290 83Q364 82 320 216L297 176L286 115Q255 151 154 144L185 121Q143 141 104 134L102 181Z','M78 208Q34 85 187 66Q352 44 322 209Q290 177 263 117Q179 183 83 169Z','M80 213L53 131L98 97L110 159Z M320 213L347 131L302 97L290 159Z','M79 228Q22 104 131 71Q277 4 323 147L322 218L290 156Q171 164 131 113Q123 165 79 179Z'].map((d,j)=>j===i?path(d,hair):'').join('')+
 (i===0?path('M99 102Q152 108 204 72M244 70Q255 68 266 79'):i===2?path('M165 109Q201 98 235 109M178 126H222'):'')+
-'</g>'+pair('<g stroke="none">'+oval(123,249,27,13,'#ee7465')+'</g>'+(mood>=2?oval(143,211,30,32,'white')+oval(148,213,7,11,'#211b2a')+path('M112 171Q137 '+(130+mood*6)+' 168 165')+(mood>=4?path('M122 239Q114 260 128 267L139 240Z','#77dfff'):''):done?path('M119 221Q143 240 168 220'):path('M111 192Q109 239 150 235Q180 234 181 210Z','white')+oval(157,217,8,12,'#211b2a')+path('M101 169L183 200L179 214L101 187Z',hair))+(mood<2&&(i===1||i===2)?path('M95 194L187 202Q197 258 130 248Q96 245 95 194Z'):'')+(i%2?oval(72,262,10,11,'#ffe355'):''))+
-(mood<2&&(i===1||i===2)?path('M188 209Q200 202 212 209'):'')+path('M190 222L178 247Q197 260 216 248','#ef805e')+
-(mood?oval(200,291,15+mood*4,12+mood*5,'#76253f'):done?path('M158 275Q200 322 242 275'):path('M146 295Q151 260 200 263Q249 260 254 295Q201 285 146 295Z','white')+path('M155 279H245M185 266V278M218 266V278M181 311Q200 303 219 311'))+
+'</g>'+pair('<g stroke="none">'+oval(123,249,27,13,'#ee7465')+'</g>'+(won?'':mood>=2?oval(143,211,30,32,'white')+oval(148,213,7,11,'#211b2a')+path('M112 171Q137 '+(130+mood*6)+' 168 165')+(mood>=4?path('M122 239Q114 260 128 267L139 240Z','#77dfff'):''):done?path('M119 221Q143 240 168 220'):path('M111 192Q109 239 150 235Q180 234 181 210Z','white')+oval(157,217,8,12,'#211b2a')+path('M101 169L183 200L179 214L101 187Z',hair))+(!won&&mood<2&&(i===1||i===2)?path('M95 194L187 202Q197 258 130 248Q96 245 95 194Z'):'')+(i%2?oval(72,262,10,11,'#ffe355'):''))+
+(!won&&mood<2&&(i===1||i===2)?path('M188 209Q200 202 212 209'):'')+path('M190 222L178 247Q197 260 216 248','#ef805e')+
+(won?'':mood?oval(200,291,15+mood*4,12+mood*5,'#76253f'):done?path('M158 275Q200 322 242 275'):path('M146 295Q151 260 200 263Q249 260 254 295Q201 285 146 295Z','white')+path('M155 279H245M185 266V278M218 266V278M181 311Q200 303 219 311'))+
 (i===2?pair(path('M200 255Q168 235 133 277Q182 282 200 262Z',hair)):'')+
-(!done&&i!==2?'<g stroke="#d93846" stroke-width="7">'+path('M229 158Q241 159 241 147M254 147Q253 160 267 160M267 173Q254 172 254 185M241 184Q242 172 230 172')+'</g>':'')+'</g>',mini?'33 24 334 334':'0 0 400 466',mini?'':'portrait').replace('<svg ','<svg preserveAspectRatio="xMidYMax meet" ')}
+(role===2?path('M263 384L285 363L298 381L311 375L308 397Z','#ffd457'):role===1?oval(116,382,12,12,'#fff07b'):'')+
+(won?battleSmile():'')+(!done&&i!==2?'<g stroke="#d93846" stroke-width="7">'+path('M229 158Q241 159 241 147M254 147Q253 160 267 160M267 173Q254 172 254 185M241 184Q242 172 230 172')+'</g>':'')+'</g>',mini?'33 24 334 334':'0 0 400 466',mini?'':'portrait').replace('<svg ','<svg preserveAspectRatio="xMidYMax meet" ')}
 let id,bossName,nails,selected,stress,mode,quote,collection,brush,quiet=false
-const modes=['Quick Revenge · 30s','Unlimited Rage','Monday Morning · 4 bosses','Office Chaos','ASMR · Gentle sounds','Zen Salon · Nails only']
-const names=['Mr. Grump','Ms. Deadline','Dr. Meeting','The Credit Thief']
-const lines=['“Why were you offline for 3 minutes?”','“Can you finish this by yesterday?”','“Let’s meet to discuss our last meeting.”','“My idea was a huge success!”','“We’re a family. No overtime pay.”','“Actually, let’s change everything.”']
+const modes=['Quick Revenge · 30s','Unlimited Rage','Monday Morning · 4 rounds','Office Chaos','ASMR · Gentle sounds','Zen Salon · Nails only']
+let role=0
+const roles=['Boss','Partner','Investor']
+const rosters=[
+['Mr. Grump','Ms. Deadline','Dr. Meeting','The Credit Thief'],
+['Captain Pivot','Ms. Side Quest','Dr. Delegation','The Idea Person'],
+['Mr. Tenfold','Ms. Runway','Dr. Due Diligence','The Shark']]
+const openings=[
+['“Why were you offline for 3 minutes?”','“Can you finish this by yesterday?”','“Let’s meet to discuss our last meeting.”','“My idea was a huge success!”','“We’re a family. No overtime pay.”','“Actually, let’s change everything.”'],
+['“I promised the client we’d ship tonight.”','“I’ll handle the vision. You handle the rest.”','“I booked us a brainstorming weekend!”','“We split everything 50/50. Except the work.”'],
+['“Can you grow tenfold by Tuesday?”','“What if you just spent less?”','“Love the pitch. Can I see 80 more slides?”','“I’d like 51% for my advice.”']]
+const reactions=[
+['“Hey! My tie!”','“What about a longer lunch?”','“I’ll cancel the meeting!”','“Take Friday off!”','“Fine! How about a 50% raise?”'],
+['“Wait! We’re a team!”','“I’ll answer the emails!”','“I’ll call the client!”','“I’ll take the weekend shift!”','“Okay, I’ll do my half!”'],
+['“Is this in the deck?”','“Let’s revisit the terms!”','“Forget the projections!”','“I’ll double the offer!”','“Deal! Where do I sign?”']]
+const rewards=[
+['Office perks unlocked','Friday off','No Monday meetings','Unlimited coffee'],
+['Partnership renegotiated','Equal workload','No weekend calls','Partner takes the next pitch'],
+['Deal closed','Full funding','No surprise board calls','Retire the pitch deck']]
+function opener(i){let lines=openings[role];return lines[(i+Math.floor(Date.now()/86400000))%lines.length]}
+function battleSmile(){
+return `<g class="forcedSmile" stroke-width="4">
+<ellipse cx="141" cy="213" rx="41" ry="35" fill="#77467f" stroke="none" opacity=".83"/>
+<ellipse cx="139" cy="216" rx="30" ry="20" fill="#503066" stroke="none"/>
+<path d="M116 214Q140 201 166 216M118 224Q143 231 159 223M105 177Q133 182 160 156M234 158Q249 178 285 179"/>
+<path d="M231 204Q254 189 285 212Q260 234 231 204Z" fill="white"/>
+<circle cx="258" cy="208" r="6" fill="#211b2a"/>
+<path d="M234 224Q259 234 276 226M242 235L238 242M253 237L250 245M265 237L263 243" stroke="#824658" stroke-width="3"/>
+<g transform="rotate(-29 289 257)"><rect x="263" y="247" width="52" height="20" rx="8" fill="#ffe1ac" stroke-width="3"/><rect x="281" y="248" width="16" height="18" fill="#d79570" stroke="none"/><path d="M272 257h1m31 0h1"/></g>
+<path d="M146 272Q196 296 253 268Q247 317 202 318Q157 318 146 272Z" fill="#fffdf3"/>
+<path d="M155 290Q200 309 246 289M178 287L176 298M209 283V299M229 279L231 295" stroke-width="3"/>
+<path d="M187 284L202 285L200 297L187 295Z" fill="#211b2a" stroke-width="2"/>
+<path d="M140 266l-6 10 8 7-6 8M259 267l6 7-5 7 6 7" stroke-width="3"/>
+<path d="M302 175Q326 205 306 210Q287 209 302 175Z" fill="#8bdfff"/>
+<path d="M58 115Q-8 52 112 43M290 43Q403 53 345 113" stroke-width="3"/>
+${[[52,61],[344,97],[305,33]].map(([x,y])=>`<path transform="translate(${x} ${y}) rotate(12)" d="M0 -21L6 -7L22 -6L10 5L14 20L0 12L-14 20L-10 5L-22 -6L-6 -7Z" fill="#ffdf39"/>`).join('')}</g>`
+}
 const random=n=>Math.floor(Math.random()*n)
 function options(arr,index){return arr.map((v,i)=>`<option value="${i}" ${i===index?'selected':''}>${v}</option>`).join('')}
 function read(key,fallback){try{return JSON.parse(localStorage.getItem('claw-'+key))??fallback}catch{return fallback}}
@@ -264,20 +310,25 @@ function save(key,value){try{localStorage.setItem('claw-'+key,JSON.stringify(val
 let wins=read('wins',0),gallery=read('gallery',[])
 
 const polish=['#ff4787','#ec3039','#ff994b','#78e3c6','#78baff','#b385ff','#282339'],charms=['None','★','♥','✦','🎀','🔥','🦆','💎','✿','☾','♦','⚡','✚','♛','🦋','🌸','🪩','🍒','🐾','❄','✧'],shapes=['Round','Square','Pointed','Coffin','Extra long']
-function start(){photoBoss=photoHand=null;mode=0;quote="";collection=0;brush=false;quiet=false;id=0;bossName='Mr. Grump';nails=Array.from({length:10},()=>[0,0,0,0]);selected=-1;pick()}
+function start(){role=0;photoBoss=photoHand=null;mode=0;quote="";collection=0;brush=false;quiet=false;id=0;bossName='Mr. Grump';nails=Array.from({length:10},()=>[0,0,0,0]);selected=-1;pick()}
 reset.onclick=start
 function layout(step,art,form,cls=''){
-$('.steps').innerHTML=['Boss','Nails',mode===5&&step?'Relax':'Scratch'].map((v,i)=>`<span class="${step===i?'on':step<i?'later':''}"><i>${step>i?'✓':i+1}</i>${v}</span>`).join('<em></em>')
+$('.steps').innerHTML=[roles[role],'Nails',mode===5&&step?'Relax':'Scratch'].map((v,i)=>`<span class="${step===i?'on':step<i?'later':''}"><i>${step>i?'✓':i+1}</i>${v}</span>`).join('<em></em>')
 $('main').innerHTML='<section class="art '+cls+'">'+art+'</section><section class="form">'+form+'</section>'}
 const next=t=>'<button class="next">'+t+svg(path('M3 12H21M13 4L21 12L13 20'))+'</button>',back=t=>'<button class="back">← '+t+'</button>'
-function pick(){quiet=false;window.scrollTo(0,0);
-layout(0,boss(id)+'<div class="bubble"></div><div class="tag"></div>','<h1>Pick your boss</h1><p>Who’s getting on your nerves today?</p><label>Boss avatar</label><div class="row">'+colors.map((c,i)=>`<button aria-label="Boss ${i+1}" class="avatar" style="background:${c}">${boss(i,true)}</button>`).join('')+'</div>'+photoControls(false)+'<label for="name">Boss name</label><input id="name" maxlength="22" placeholder="The Boss">'+'<details><summary>Write a boss quote</summary><input id="quote" maxlength="75" aria-label="Boss quote" placeholder="Type their favorite line…"></details><label for="mode">Game mode</label><select id="mode">'+options(modes,mode)+'</select>'+next('Do my nails'))
+function pick(){let names=rosters[role];quiet=false;window.scrollTo(0,0);
+layout(0,boss(id)+'<div class="bubble"></div><div class="tag"></div>','<h1>Pick your '+roles[role].toLowerCase()+'</h1><p>Who’s getting on your nerves today?</p><div class="row personas">'+roles.map((v,i)=>`<button class="small" aria-pressed="${role===i}">${v}</button>`).join('')+'</div><label>Avatar</label><div class="row">'+colors.map((c,i)=>`<button aria-label="${roles[role]} ${i+1}" class="avatar" style="background:${c}">${boss(i,true)}</button>`).join('')+'</div>'+photoControls(false)+'<label for="name">'+roles[role]+' name</label><input id="name" maxlength="22" placeholder="The '+roles[role]+'">'+'<details><summary>Write a custom quote</summary><input id="quote" maxlength="75" aria-label="Boss quote" placeholder="Type their favorite line…"></details><label for="mode">Game mode</label><select id="mode">'+options(modes,mode)+'</select>'+next('Do my nails'))
 $('.form').classList.add('picker');wirePhoto(false)
-let say=()=>$('.bubble').textContent=quote.trim()||lines[(id+Math.floor(Date.now()/86400000))%lines.length]
+document.querySelectorAll('.personas button').forEach((b,i)=>b.onclick=()=>{
+if(i===role)return
+if(names.includes(bossName))bossName=rosters[i][id]
+role=i;pick()
+})
+let say=()=>$('.bubble').textContent=quote.trim()||opener(id)
 $('#quote').value=quote;$('#quote').oninput=e=>{quote=e.target.value;say()};say()
 $('#mode').onchange=e=>mode=+e.target.value
 let input=$('#name');input.value=bossName
-input.oninput=()=>{$('.tag').textContent=(bossName=input.value).trim()||'The Boss'};input.oninput()
+input.oninput=()=>{$('.tag').textContent=(bossName=input.value).trim()||'The '+roles[role]};input.oninput()
 document.querySelectorAll('.avatar').forEach((el,i)=>{el.classList.toggle('chosen',!photoBoss&&id===i);el.ariaPressed=!photoBoss&&id===i;el.onclick=()=>{photoBoss=null;if(names.includes(bossName))bossName=names[i];id=i;pick()}})
 $('.next').onclick=studio}
 const patterns=['Plain','French tip','Polka dots','Tiger','Crisscross','Ombre','Hearts']
@@ -463,7 +514,7 @@ let paint
 function studio(){
 quiet=mode===4||mode===5
 paint=[...nails[Math.max(selected,0)]]
-layout(1,'',back('Boss & mode')+'<h1>'+(mode===5?'Zen salon':'Do your nails')+'</h1><p id="hint"></p>'+photoControls(true)+'<div class="row"><button class="small all">All 10</button><button class="small brush">Brush</button><button class="small shuffle">Shuffle</button></div><label for="set">Collection & trail</label><select id="set">'+options(sets.map((s,i)=>effects[i]+' '+s),collection)+'</select><label>Polish</label><div class="row">'+polish.map((v,i)=>`<button data-c="${i}" aria-label="${['Pink','Red','Orange','Mint','Blue','Purple','Black'][i]}" class="swatch" style="background:${v}"></button>`).join('')+'</div><div class="row">'+[shapes,finishes].map((a,i)=>`<label class="field">${['Shape','Finish'][i]}<select data-field="${2*i+1}">${options(a,paint[2*i+1])}</select></label>`).join('')+'</div><button class="small decorate">✦ Nail art & accessories</button><div class="row"><button class="small save">♡ Save look</button><button class="small gallery">My gallery</button></div>'+next(mode===5?'Finish manicure':'Start scratching'),'hands')
+layout(1,'',back(roles[role]+' & mode')+'<h1>'+(mode===5?'Zen salon':'Do your nails')+'</h1><p id="hint"></p>'+photoControls(true)+'<div class="row"><button class="small all">All 10</button><button class="small brush">Brush</button><button class="small shuffle">Shuffle</button></div><label for="set">Collection & trail</label><select id="set">'+options(sets.map((s,i)=>effects[i]+' '+s),collection)+'</select><label>Polish</label><div class="row">'+polish.map((v,i)=>`<button data-c="${i}" aria-label="${['Pink','Red','Orange','Mint','Blue','Purple','Black'][i]}" class="swatch" style="background:${v}"></button>`).join('')+'</div><div class="row">'+[shapes,finishes].map((a,i)=>`<label class="field">${['Shape','Finish'][i]}<select data-field="${2*i+1}">${options(a,paint[2*i+1])}</select></label>`).join('')+'</div><button class="small decorate">✦ Nail art & accessories</button><div class="row"><button class="small save">♡ Save look</button><button class="small gallery">My gallery</button></div>'+next(mode===5?'Finish manicure':'Start scratching'),'hands')
 $('.form').classList.add('salon');wirePhoto(true)
 let canvas=$('.hands')
 canvas.classList.add('withTray')
@@ -599,7 +650,7 @@ function end(full){
 if(ending)return
 ending=true;clearInterval(timer);clearTimeout(comboTimer)
 if(!full)return finish(count,false)
-$('.bubble').textContent='“Fine! How about a 50% raise?”'
+$('.bubble').textContent=reactions[role][4]
 a.classList.add('ultimate')
 for(let i=0;i<14;i++)burst(a,random(a.clientWidth),random(a.clientHeight),effects[collection])
 tone(660)
@@ -611,8 +662,8 @@ let mood=Math.min(4,Math.floor((100-remaining)/20))
 if(phase!==stage*10+mood){
 phase=stage*10+mood
 actor.innerHTML=office?'<div class="desk">'+['🖥️','📁','☕','🖨️','📎'][mood]+'</div>':boss(current,false,false,mood)
-$('.bubble').textContent=office?['Inbox • 999 unread','Urgent paperwork','Cold coffee','Paper jam!','One last paperclip…'][mood]:[stage?lines[current]:quote.trim()||lines[(id+Math.floor(Date.now()/86400000))%lines.length],'“Hey! My tie!”','“What about a longer lunch?”','“I’ll cancel the meeting!”','“Take Friday off!”'][mood]
-$('.tip').textContent=(mode===2?'Boss '+(stage+1)+'/4 • ':'')+(office?'Swipe the desk to clear the clutter.':(stage?names[current]:bossName.trim()||'The Boss')+' • '+(endless?'Swipe as long as you like.':'Swipe or tap to release stress.'))
+$('.bubble').textContent=office?['Inbox • 999 unread','Urgent paperwork','Cold coffee','Paper jam!','One last paperclip…'][mood]:[stage?opener(current):quote.trim()||opener(id),...reactions[role]][mood]
+$('.tip').textContent=(mode===2?roles[role]+' '+(stage+1)+'/4 • ':'')+(office?'Swipe the desk to clear the clutter.':(stage?rosters[role][current]:bossName.trim()||'The '+roles[role])+' • '+(endless?'Swipe as long as you like.':'Swipe or tap to release stress.'))
 }
 $('.meter').textContent=(office?'Clutter ': 'Stress ')+remaining+'%'+(mode===0?'   ·   '+(deadline?Math.max(0,Math.ceil((deadline-performance.now())/1000)):30)+'s':'')
 $('progress').value=remaining
@@ -684,7 +735,7 @@ function finish(count,full=false){
 window.scrollTo(0,0)
 if(full){wins++;unlock();save('wins',wins)}
 let zen=mode===5
-layout(2,zen?hands():boss(mode===2&&full?(id+3)%4:id,false,true)+'<div class="tag">OUT OF OFFICE</div>',back('Nail salon')+'<h1>'+(zen?'Fresh nails!':full?'Stress cleared!':'Break time!')+'</h1><p>'+(zen?'Enjoy your new look.':count+' swipes • '+sets[collection])+'</p><div class="reward">'+(zen?'✦  Salon superstar':'<strong>Office perks unlocked</strong><br>✓  Friday off<br>✓  No Monday meetings<br>✓  Unlimited coffee')+'</div><p>'+(full&&wins===1?'New collection • Golden Parachute<br>':'')+(full?'🏆 '+(wins>=5?'HR Wants to See You':wins>=3?'Employee of the Month':'Professional Overthinker'):'Take a breath. Enjoy the quiet.')+'</p>'+next(zen?'New manicure':'Scratch again')+'<button class="stop small">I’m feeling better</button>',zen?'hands':'celebrate')
+layout(2,zen?hands():boss(mode===2&&full?(id+3)%4:id,false,true,0,full)+'<div class="tag">'+(full?['“Love my job!”','“Great teamwork!”','“Thrilled to invest!”'][role]:'OUT OF OFFICE')+'</div>' ,back('Nail salon')+'<h1>'+(zen?'Fresh nails!':full?'Stress cleared!':'Break time!')+'</h1><p>'+(zen?'Enjoy your new look.':count+' swipes • '+sets[collection])+'</p><div class="reward">'+(zen?'✦  Salon superstar':'<strong>'+rewards[role][0]+'</strong><br>✓ '+rewards[role].slice(1).join('<br>✓ '))+'</div><p>'+(full&&wins===1?'New collection • Golden Parachute<br>':'')+(full?'🏆 '+(wins>=5?'HR Wants to See You':wins>=3?'Employee of the Month':'Professional Overthinker'):'Take a breath. Enjoy the quiet.')+'</p>'+next(zen?'New manicure':'Scratch again')+'<button class="stop small">I’m feeling better</button>',zen?'hands':'celebrate')
 $('.back').onclick=studio;$('.next').onclick=zen?studio:round;$('.stop').onclick=start
 }
 document.addEventListener('click',e=>{if(e.target.closest('button')&&!$('.arena'))tone(340)})
