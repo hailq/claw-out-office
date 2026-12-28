@@ -126,6 +126,19 @@ details{margin-top:10px;font-weight:bold;font-size:14px}summary{cursor:pointer}d
 .bubble{top:3%;font-size:13px;left:4%;width:92%;padding:8px}.bubble:before{height:10px;width:10px;bottom:-7px}
 .art:has(.bubble) .portrait{height:78%}.arena{height:40vh;min-height:290px}.glove{max-width:95px}.arena+.form p{margin:7px 0}.arena+.form label{margin:6px 0}.charge{margin:4px 0}.field select{font-size:13px}.salon .row{gap:8px}.salon .small{font-size:13px}.salon .back{margin-bottom:10px}.arena+.form{padding:16px 6% 22px}
 }
+@media(max-width:760px){
+body:has(.arena) .steps{margin:9px auto}
+.arena{height:34vh;min-height:215px}
+.arena+.form{display:grid;grid-template-columns:3fr 2fr;column-gap:10px;padding:12px 6% 16px}
+.arena+.form>*{grid-column:1/-1;min-width:0}
+.arena+.form h1{grid-area:1/1;font-size:24px}
+.arena+.form .back{grid-area:1/2;justify-self:end;margin:0}
+.arena+.form p{margin:4px 0}.arena+.form progress{height:20px}
+.arena+.form .special{margin-top:7px}.arena+.form .gestures{margin-top:6px}
+.arena+.form .next{grid-column:1;margin-top:9px;padding:9px}
+.arena+.form .stop{grid-column:2;margin-top:9px;font-size:13px}
+}
+@media(max-width:760px) and (max-height:740px){body:has(.arena) .steps{display:none}body:has(.arena) main{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <header><b id="brand"></b><div class="tools"><button id="sound" aria-label="Mute sound"></button><button id="reset" aria-label="Start over" title="Start over"></button></div></header>
@@ -942,7 +955,7 @@ let cartoon=boss(mode===2&&full?(id+3)%4:id,true,full,0,full).replace('<svg ','<
 let nickname=player.trim()||'Employee of the month'
 label(zen?'Fresh nails!':full?'Stress cleared!':'Break time!',450,580,77)
 label(nickname,450,643,44,680,'#ad2856')
-let stats=zen?['10 nails','Salon star',sets[collection]]:[count+' hits',best+'× best combo',triggered+' powers']
+let stats=zen?['10 nails','Salon star',sets[collection]]:mode===4?[count+' swipes','Gentle mode',sets[collection]]:[count+' hits',best+'× best combo',triggered+' powers']
 stats.forEach((v,i)=>{box(82+i*248,692,235,112,['#ffb6cc','#bfaaff','#9ceac8'][i]);label(v,200+i*248,760,32,206)})
 label(zen?'Manicure complete':roles[role]+'   /   '+(casts?ultimates[ultimate]:modes[mode].split(' ·')[0]),450,874,36,700)
 label('claw-out-office.anhngx.chatgpt.site',450,944,30,690)
@@ -980,7 +993,7 @@ if(full){wins++;unlock();save('wins',wins)}
 let zen=mode===5
 layout(2,zen?hands():boss(mode===2&&full?(id+3)%4:id,false,true,0,full)+'<div class="tag">'+(full?['“Love my job!”','“Great teamwork!”','“Thrilled to invest!”'][role]:'OUT OF OFFICE')+'</div>' ,back('Nail salon')+'<h1>'+(zen?'Fresh nails!':full?'Stress cleared!':'Break time!')+'</h1><p>'+(zen?'Enjoy your new look.':count+' swipes • '+sets[collection])+'</p><div class="reward">'+(zen?'✦  Salon superstar':'<strong>'+rewards[role][0]+'</strong><br>✓ '+rewards[role].slice(1).join('<br>✓ '))+'</div><p>'+(full&&wins===1?'New collection • Golden Parachute<br>':'')+(full?'🏆 '+(wins>=5?'HR Wants to See You':wins>=3?'Employee of the Month':'Professional Overthinker'):'Take a breath. Enjoy the quiet.')+'</p>'+next(zen?'New manicure':'Scratch again')+'<button class="stop small">I’m feeling better</button>',zen?'hands':'celebrate')
 if(full)letter()
-if(!zen)$('.form>p').textContent=count+' hits · '+best+'× best combo · '+triggered+' powers'
+if(!zen&&mode!==4)$('.form>p').textContent=count+' hits · '+best+'× best combo · '+triggered+' powers'
 $('.next').insertAdjacentHTML('beforebegin','<button class="results">View & share card</button>')
 $('.results').onclick=()=>resultCard(count,full,zen)
 if(full){$('.stop').textContent='Accept apology';$('.next').textContent='One more round'}
