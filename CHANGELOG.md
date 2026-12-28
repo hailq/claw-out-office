@@ -1,6 +1,6 @@
 # Changelog
 
-## v2.0.0 — Unreleased
+## [v2.0.0](https://github.com/hailq/claw-out-office/tree/v2.0.0) — 2026-12-28
 
 - Choose a Boss, Partner or Investor, each with their own names, dialogue and rewards.
 - Scratch with new gestures: slow drags, flicks, circles, holds and two-finger swipes.
@@ -9,6 +9,7 @@
 - Add an optional nickname to personalize the apology letter and result card.
 - Save the result card as a PNG, or share it on compatible devices.
 - See a forced-grin portrait after a win.
+- Reach the Scratch and Finish buttons without scrolling on most phones.
 
 ## [v1.0.0](https://github.com/hailq/claw-out-office/tree/v1.0.0) — 2026-12-15
 
