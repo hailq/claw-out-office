@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claw Out! • Office stress relief</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claw Out! 2.0 • Office stress relief</title>
 <style>
 *{box-sizing:border-box}body{--ink:#211b2a;--pink:#ff6399;margin:0;color:var(--ink);background:radial-gradient(#f9c5cf 1px,transparent 1.3px) 0 0/12px 12px,#ffe6eb;font:16px Arial,sans-serif}header,.row,.steps,.tools{display:flex;align-items:center}header{justify-content:space-between;padding:16px 6%;background:#fffaf0;border-bottom:3px solid}b,h1,button,label,.steps,.tag{font-family:"Arial Black",Arial,sans-serif;font-weight:1000}b{font-size:30px;letter-spacing:-2px;font-style:italic;display:flex;align-items:center;gap:9px;text-transform:uppercase}svg{display:block;width:100%}b svg{width:46px}button,input{color:inherit;background:#fff;border:2.5px solid var(--ink);border-radius:13px;font-size:16px}button{cursor:pointer;box-shadow:0 3px var(--ink);padding:10px;transition:transform .13s}button:hover{transform:translateY(-3px)}button:active{transform:translateY(2px);box-shadow:none}button svg{width:22px}.tools{gap:14px}.steps{justify-content:center;gap:14px;margin:clamp(26px,5vh,60px) auto;font-size:16px}.steps span{display:flex;align-items:center;gap:9px}.steps i{font-style:normal;border:2px solid;border-radius:50%;width:33px;height:33px;display:grid;place-items:center;background:white}.steps .on i{background:var(--pink);box-shadow:0 2px}.steps .later{opacity:.56}.steps em{width:65px;border-top:3px dashed #af8897}
 main{margin:auto auto 48px;width:min(1000px,91%);border:4px solid;border-radius:30px;box-shadow:7px 8px;background:#fffcf6;display:grid;grid-template-columns:48% 52%;overflow:hidden}.art{background:#ffda59;position:relative;border-right:4px solid;overflow:hidden;display:grid;place-items:center;isolation:isolate}.art:before,.art:after{content:'';position:absolute;inset:0;background:repeating-conic-gradient(from 5deg at 50% 54%,#ffea8a 0 10deg,transparent 10deg 23deg);z-index:-1}.art:after{background:radial-gradient(#f49c40 1px,transparent 1.6px) 0 0/8px 8px;mask-image:linear-gradient(135deg,black,transparent 40%,transparent 60%,black)}.portrait{position:absolute;bottom:-1%;width:100%;height:98%}.tag{position:absolute;bottom:7%;transform:rotate(-5deg);font-size:21px;padding:6px 23px;border:3px solid;border-radius:9px;background:white;box-shadow:3px 4px;max-width:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.form{padding:48px 9% 50px}h1{font-size:clamp(32px,3.5vw,46px);letter-spacing:-2.4px;line-height:1.1;margin:0}p{margin:10px 0 30px;color:#645965;line-height:1.45;font-size:17px}label{display:block;margin:24px 0 12px}.row{gap:12px}.avatar{flex:1;min-width:0;padding:0;overflow:hidden;border-radius:17px;position:relative;box-shadow:none}.avatar svg{width:100%}.chosen{outline:3px solid #fa4286;outline-offset:3px}.avatar.chosen:after{content:'✓';position:absolute;right:2px;bottom:2px;background:var(--pink);border:2px solid;border-radius:50%;width:21px;height:21px}input{padding:15px;width:100%;font-weight:bold;font-size:18px}.next{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;background:var(--pink);padding:16px;font-size:20px;margin-top:30px;border:3px solid;box-shadow:0 5px}.back{background:none;border:none;box-shadow:none;font: bold 15px Arial;padding:0;margin-bottom:18px}.swatch{flex:1;aspect-ratio:1;padding:0;box-shadow:none;border-radius:50%}.small{font-size:14px;flex:1;padding:10px 3px}.hands{background:#bfa4ff}.hands:before{opacity:.23}.hands svg{max-height:500px}.finger{cursor:pointer}.finger:hover{filter:brightness(1.1)}.arena{touch-action:none;cursor:crosshair;user-select:none}.claws{width:68%;position:absolute;pointer-events:none;bottom:-9%;left:16%;filter:drop-shadow(0 5px 0 #211b2a33)}.hit .portrait{animation:shake .25s}.hit .claws{animation:swipe .28s}.slash{position:absolute;width:32%;pointer-events:none;animation:fade .5s forwards}progress{width:100%;accent-color:#ff4889;height:30px}@keyframes shake{30%{transform:rotate(6deg)}70%{transform:rotate(-5deg)}}@keyframes swipe{40%{transform:translateY(-55%) rotate(-12deg)}}@keyframes fade{to{transform:translateY(50%);opacity:0}}
@@ -60,6 +60,37 @@ main{margin:auto auto 48px;width:min(1000px,91%);border:4px solid;border-radius:
 .personas{gap:8px}.personas button{font-size:15px}
 .picker h1{font-size:clamp(30px,3vw,40px)}
 @media(max-width:760px){.personas button{font-size:14px}.celebrate .tag{bottom:4%}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+.finale{background:#37194d26;z-index:8}
+.finale strong,.stamp{position:absolute;left:5%;width:90%;text-align:center;font:italic 1000 clamp(18px,2vw,28px) "Arial Black",Arial;text-transform:uppercase;z-index:2;border:4px solid;padding:10px;background:#ffe362;box-shadow:4px 5px;transform:rotate(-4deg);top:21%}
+.stamp{top:50%;background:#fff7da;color:#bd183d;box-shadow:none;border:8px double;font-size:clamp(28px,3vw,44px)}
+.sheet{position:absolute;top:0;width:92px;height:114px;background:repeating-linear-gradient(#fff 0 11px,#bdd1ff 11px 12px);border:3px solid;text-align:center;padding-top:35px;color:#ae2157;font-weight:1000}
+.wave{position:absolute;inset:0 -45%;background:radial-gradient(ellipse at 50% 0,#c3894a,#562317);border-top:24px solid #fff0c8;border-radius:45% 50% 0 0}
+.actor .wear{position:absolute;width:100%;bottom:-1%;height:78%;pointer-events:none}
+.dizzy{animation:daze .9s ease-in-out infinite alternate;transform-origin:200px 79px}
+@keyframes daze{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.special,.results{width:100%;background:#ffde55;margin-top:14px;font-size:16px}
+.special:disabled{background:#fff1bc;box-shadow:none;cursor:default;transform:none}
+.powerNote,.moveInfo,.gestures{font-size:14px;line-height:1.4;margin-top:8px;overflow-wrap:anywhere}
+.powerNote,.moveInfo{color:#8d224d;font-weight:bold}
+.gestures{color:#675462}
+.arena+.form,.celebrate+.form{padding:28px 8% 34px}
+.arena+.form .next,.celebrate+.form .next{margin-top:17px}
+.letter{background:#fff5ce;transform:rotate(-1deg);overflow-wrap:anywhere;font-size:14px;line-height:1.4}
+.letter p{font-size:16px;color:inherit;margin:8px 0}
+.letter em{display:block;text-align:right;font:bold italic 18px Georgia;margin-top:10px}
+.cardDialog canvas{width:100%;max-height:54vh;object-fit:contain;display:block}
+.cardDialog .closeCard{float:right}
+.cardDialog p{font-size:14px;margin:10px}
+.cardDialog .row a,.cardDialog .row button{flex:1;text-decoration:none;text-align:center;color:inherit;background:#ff97ba;border:2px solid;padding:10px;border-radius:10px;margin:0}
+.cardDialog button[hidden]{display:none}
+.cardDialog{padding:15px}
+.personas+.row,.personas{margin-bottom:10px}
+.picker,.salon{padding:22px 7% 29px}
+.picker label,.salon label{margin:12px 0 7px}
+.picker input,.salon select{padding:10px}
+@media(min-width:761px){.art:has(.bubble) .portrait,.actor .wear{max-height:590px}.arena+.form{padding:32px 8%}}
+@media(max-width:760px){.arena+.form,.celebrate+.form{padding:16px 6% 22px}.arena+.form h1{font-size:26px}.arena+.form .back{margin-bottom:7px}.special{padding:7px;margin-top:9px}.gestures{font-size:13px}.arena+.form .next{margin-top:11px}.arena+.form .stop{margin-top:12px}.arena{height:36vh;min-height:250px}.arena+.form .tip{font-size:14px}.arena+.form .combo{font-size:14px}}
 </style><style>select,dialog{font: bold 16px Arial;color:inherit;background:white;border:2px solid;border-radius:12px;width:100%;padding:11px}
 dialog{max-width:420px;background:#fffaf0;box-shadow:4px 5px}
 dialog::backdrop{background:#211b2a80}
@@ -95,13 +126,26 @@ details{margin-top:10px;font-weight:bold;font-size:14px}summary{cursor:pointer}d
 .bubble{top:3%;font-size:13px;left:4%;width:92%;padding:8px}.bubble:before{height:10px;width:10px;bottom:-7px}
 .art:has(.bubble) .portrait{height:78%}.arena{height:40vh;min-height:290px}.glove{max-width:95px}.arena+.form p{margin:7px 0}.arena+.form label{margin:6px 0}.charge{margin:4px 0}.field select{font-size:13px}.salon .row{gap:8px}.salon .small{font-size:13px}.salon .back{margin-bottom:10px}.arena+.form{padding:16px 6% 22px}
 }
+@media(max-width:760px){
+body:has(.arena) .steps{margin:9px auto}
+.arena{height:34vh;min-height:215px}
+.arena+.form{display:grid;grid-template-columns:3fr 2fr;column-gap:10px;padding:12px 6% 16px}
+.arena+.form>*{grid-column:1/-1;min-width:0}
+.arena+.form h1{grid-area:1/1;font-size:24px}
+.arena+.form .back{grid-area:1/2;justify-self:end;margin:0}
+.arena+.form p{margin:4px 0}.arena+.form progress{height:20px}
+.arena+.form .special{margin-top:7px}.arena+.form .gestures{margin-top:6px}
+.arena+.form .next{grid-column:1;margin-top:9px;padding:9px}
+.arena+.form .stop{grid-column:2;margin-top:9px;font-size:13px}
+}
+@media(max-width:760px) and (max-height:740px){body:has(.arena) .steps{display:none}body:has(.arena) main{margin-top:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <header><b id="brand"></b><div class="tools"><button id="sound" aria-label="Mute sound"></button><button id="reset" aria-label="Start over" title="Start over"></button></div></header>
 <nav class="steps"></nav><main></main>
 <script>
 const $=s=>document.querySelector(s),svg=(body,box='0 0 24 24',cls='')=>`<svg class="${cls}" viewBox="${box}" fill="none" stroke="#211b2a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`,path=(d,c='none')=>`<path d="${d}" fill="${c}"/>`,oval=(x,y,a,b,c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${c}"/>`,slashes=svg(path('M1 43L13 8L21 4Z M12 46L25 6L34 1Z M24 46L37 9L46 5Z','#ff6399'),'0 0 48 48')
-$('#brand').innerHTML=slashes+'Claw Out!'
+$('#brand').innerHTML=slashes+'Claw Out! <sup style="font-size:13px;letter-spacing:0">2.0</sup>'
 let audio,muted=false
 function tone(f){if(muted||!window.AudioContext)return;audio??=new AudioContext();let o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*1.6,audio.currentTime+.11);g.gain.value=quiet?.018:.08;g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.16);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.17)}
 function speaker(){sound.innerHTML=svg(path('M3 9H7L12 5V19L7 15H3Z', '#211b2a')+path(muted?'M16 10L21 15M21 10L16 15':'M16 9Q19 12 16 15M19 5Q25 12 19 19'));sound.title=sound.ariaLabel=muted?'Enable sound':'Mute sound'}
@@ -310,14 +354,14 @@ function save(key,value){try{localStorage.setItem('claw-'+key,JSON.stringify(val
 let wins=read('wins',0),gallery=read('gallery',[])
 
 const polish=['#ff4787','#ec3039','#ff994b','#78e3c6','#78baff','#b385ff','#282339'],charms=['None','★','♥','✦','🎀','🔥','🦆','💎','✿','☾','♦','⚡','✚','♛','🦋','🌸','🪩','🍒','🐾','❄','✧'],shapes=['Round','Square','Pointed','Coffin','Extra long']
-function start(){role=0;photoBoss=photoHand=null;mode=0;quote="";collection=0;brush=false;quiet=false;id=0;bossName='Mr. Grump';nails=Array.from({length:10},()=>[0,0,0,0]);selected=-1;pick()}
+function start(){ultimate=0;player='';role=0;photoBoss=photoHand=null;mode=0;quote="";collection=0;brush=false;quiet=false;id=0;bossName='Mr. Grump';nails=Array.from({length:10},()=>[0,0,0,0]);selected=-1;pick()}
 reset.onclick=start
 function layout(step,art,form,cls=''){
 $('.steps').innerHTML=[roles[role],'Nails',mode===5&&step?'Relax':'Scratch'].map((v,i)=>`<span class="${step===i?'on':step<i?'later':''}"><i>${step>i?'✓':i+1}</i>${v}</span>`).join('<em></em>')
 $('main').innerHTML='<section class="art '+cls+'">'+art+'</section><section class="form">'+form+'</section>'}
 const next=t=>'<button class="next">'+t+svg(path('M3 12H21M13 4L21 12L13 20'))+'</button>',back=t=>'<button class="back">← '+t+'</button>'
 function pick(){let names=rosters[role];quiet=false;window.scrollTo(0,0);
-layout(0,boss(id)+'<div class="bubble"></div><div class="tag"></div>','<h1>Pick your '+roles[role].toLowerCase()+'</h1><p>Who’s getting on your nerves today?</p><div class="row personas">'+roles.map((v,i)=>`<button class="small" aria-pressed="${role===i}">${v}</button>`).join('')+'</div><label>Avatar</label><div class="row">'+colors.map((c,i)=>`<button aria-label="${roles[role]} ${i+1}" class="avatar" style="background:${c}">${boss(i,true)}</button>`).join('')+'</div>'+photoControls(false)+'<label for="name">'+roles[role]+' name</label><input id="name" maxlength="22" placeholder="The '+roles[role]+'">'+'<details><summary>Write a custom quote</summary><input id="quote" maxlength="75" aria-label="Boss quote" placeholder="Type their favorite line…"></details><label for="mode">Game mode</label><select id="mode">'+options(modes,mode)+'</select>'+next('Do my nails'))
+layout(0,boss(id)+'<div class="bubble"></div><div class="tag"></div>','<h1>Pick your '+roles[role].toLowerCase()+'</h1><p>Who’s getting on your nerves today?</p><div class="row personas">'+roles.map((v,i)=>`<button class="small" aria-pressed="${role===i}">${v}</button>`).join('')+'</div><label>Avatar</label><div class="row">'+colors.map((c,i)=>`<button aria-label="${roles[role]} ${i+1}" class="avatar" style="background:${c}">${boss(i,true)}</button>`).join('')+'</div>'+photoControls(false)+'<label for="name">'+roles[role]+' name</label><input id="name" maxlength="22" placeholder="The '+roles[role]+'">'+'<details><summary>Write a custom quote</summary><input id="quote" maxlength="75" aria-label="Boss quote" placeholder="Type their favorite line…"></details><label for="player">Your nickname (optional)</label><input id="player" maxlength="20" placeholder="Employee of the month"><label for="mode">Game mode</label><select id="mode">'+options(modes,mode)+'</select>'+next('Do my nails'))
 $('.form').classList.add('picker');wirePhoto(false)
 document.querySelectorAll('.personas button').forEach((b,i)=>b.onclick=()=>{
 if(i===role)return
@@ -326,6 +370,7 @@ role=i;pick()
 })
 let say=()=>$('.bubble').textContent=quote.trim()||opener(id)
 $('#quote').value=quote;$('#quote').oninput=e=>{quote=e.target.value;say()};say()
+$('#player').value=player;$('#player').oninput=e=>player=e.target.value
 $('#mode').onchange=e=>mode=+e.target.value
 let input=$('#name');input.value=bossName
 input.oninput=()=>{$('.tag').textContent=(bossName=input.value).trim()||'The '+roles[role]};input.oninput()
@@ -514,8 +559,9 @@ let paint
 function studio(){
 quiet=mode===4||mode===5
 paint=[...nails[Math.max(selected,0)]]
-layout(1,'',back(roles[role]+' & mode')+'<h1>'+(mode===5?'Zen salon':'Do your nails')+'</h1><p id="hint"></p>'+photoControls(true)+'<div class="row"><button class="small all">All 10</button><button class="small brush">Brush</button><button class="small shuffle">Shuffle</button></div><label for="set">Collection & trail</label><select id="set">'+options(sets.map((s,i)=>effects[i]+' '+s),collection)+'</select><label>Polish</label><div class="row">'+polish.map((v,i)=>`<button data-c="${i}" aria-label="${['Pink','Red','Orange','Mint','Blue','Purple','Black'][i]}" class="swatch" style="background:${v}"></button>`).join('')+'</div><div class="row">'+[shapes,finishes].map((a,i)=>`<label class="field">${['Shape','Finish'][i]}<select data-field="${2*i+1}">${options(a,paint[2*i+1])}</select></label>`).join('')+'</div><button class="small decorate">✦ Nail art & accessories</button><div class="row"><button class="small save">♡ Save look</button><button class="small gallery">My gallery</button></div>'+next(mode===5?'Finish manicure':'Start scratching'),'hands')
+layout(1,'',back(roles[role]+' & mode')+'<h1>'+(mode===5?'Zen salon':'Do your nails')+'</h1><p id="hint"></p>'+photoControls(true)+'<div class="row"><button class="small all">All 10</button><button class="small brush">Brush</button><button class="small shuffle">Shuffle</button></div><label for="set">Collection & power</label><select id="set">'+options(sets.map((s,i)=>effects[i]+' '+s),collection)+'</select><div class="powerNote"></div>'+(quiet?'':'<label for="finisher">Ultimate move</label><select id="finisher">'+options(ultimates,ultimate)+'</select>')+'<label>Polish</label><div class="row">'+polish.map((v,i)=>`<button data-c="${i}" aria-label="${['Pink','Red','Orange','Mint','Blue','Purple','Black'][i]}" class="swatch" style="background:${v}"></button>`).join('')+'</div><div class="row">'+[shapes,finishes].map((a,i)=>`<label class="field">${['Shape','Finish'][i]}<select data-field="${2*i+1}">${options(a,paint[2*i+1])}</select></label>`).join('')+'</div><button class="small decorate">✦ Nail art & accessories</button><div class="row"><button class="small save">♡ Save look</button><button class="small gallery">My gallery</button></div>'+next(mode===5?'Finish manicure':'Start scratching'),'hands')
 $('.form').classList.add('salon');wirePhoto(true)
+if($('#finisher'))$('#finisher').onchange=e=>ultimate=+e.target.value
 let canvas=$('.hands')
 canvas.classList.add('withTray')
 canvas.innerHTML='<div class="preview"></div><div class="tray"><strong>Drag a charm onto any finger</strong><div>'+charms.slice(1).map((v,i)=>`<button data-gem="${i+1}" aria-label="Add ${v}">${v}</button>`).join('')+'</div></div>'
@@ -554,6 +600,9 @@ refresh();tone(540)
 
 function refresh(){
 $('.preview').innerHTML=hands(true)
+let current=nailPower(paint)
+$('#set').value=current
+$('.powerNote').textContent=quiet?'Gentle mode · Visual effects only':describePower(current)+(kit().length>1?' · '+kit().map(t=>t===8?'♨ Steam':effects[t]).join(' '):' · Mix powers finger by finger')
 $('.all').classList.toggle('chosen',selected<0&&!brush)
 $('.brush').classList.toggle('chosen',brush)
 $('#hint').textContent=brush?'Drag across nails to paint your chosen style.':selected<0?'Tap a finger to style just one nail.':fingerName(selected)+' selected · Tap another to switch.'
@@ -580,8 +629,8 @@ canvas.onkeydown=e=>{if(e.target.closest('.finger')&&['Enter',' '].includes(e.ke
 $('.back').onclick=pick
 $('.all').onclick=()=>{selected=-1;brush=false;refresh()}
 $('.brush').onclick=()=>{selected=-1;brush=!brush;refresh()}
-$('.shuffle').onclick=()=>{nails=nails.map(()=>[random(7),random(5),random(8),random(5)]);brush=false;selected=-1;studio()}
-$('#set').onchange=e=>{collection=+e.target.value;paint=[...recipes[collection]];if(!brush)nails=nails.map((n,k)=>selected<0||selected===k?[...paint]:n);refresh()}
+$('.shuffle').onclick=()=>{nails=nails.map(()=>[random(7),random(5),random(8),random(5),0,"#ffffff",random(sets.length)]);brush=false;selected=-1;studio()}
+$('#set').onchange=e=>{collection=+e.target.value;paint=[...recipes[collection],0,"#ffffff",collection];if(!brush)nails=nails.map((n,k)=>selected<0||selected===k?[...paint]:n);refresh()}
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>apply(0,+b.dataset.c))
 document.querySelectorAll('[data-field]').forEach(b=>b.onchange=()=>apply(+b.dataset.field,+b.value))
 $('.decorate').onclick=()=>decorate(refresh)
@@ -594,7 +643,7 @@ let d=document.createElement('dialog');document.body.append(d)
 d.innerHTML='<button style="float:right">Close</button><h2>My gallery</h2>'+(gallery.length?'':'<p>Save your first look in the salon.</p>')
 d.firstChild.onclick=()=>d.close();d.onclose=()=>d.remove()
 let original=nails
-gallery.forEach(item=>{nails=item.nails;let b=document.createElement('button');b.innerHTML=hands()+sets[item.collection];b.onclick=()=>{nails=structuredClone(item.nails);selected=-1;brush=false;collection=item.collection;d.close();studio()};d.append(b)})
+gallery.forEach(item=>{nails=item.nails;let b=document.createElement('button');b.innerHTML=hands()+sets[item.collection];b.onclick=()=>{nails=structuredClone(item.nails);nails.forEach(n=>n[6]??=item.collection);selected=-1;brush=false;collection=item.collection;d.close();studio()};d.append(b)})
 nails=original;d.showModal()
 }
 $('.next').onclick=()=>{if(mode===5)finish(0);else round()}
@@ -638,56 +687,182 @@ chip.style.cssText=`position:absolute;pointer-events:none;z-index:5;left:${x}px;
 a.append(chip);chip.animate([{transform:'scale(.2)'},{transform:`translate(${Math.cos(r)*l}px,${Math.sin(r)*l}px) rotate(${r}rad) scale(1.4)`,opacity:0}],{duration:340,easing:'ease-out'}).onfinish=()=>chip.remove()
 }
 }
+const ultimates=['Resignation storm','Coffee tsunami','HR rejection stamp']
+const powers=['Heart burst','Firestorm','Deep freeze','Rainbow rush','Diamond shower','Cat swarm','Money rain','Golden hour']
+const perks=['Bonus hit + charge','3 burning hits','Longer combos','4 extra charge','Combo multiplier','Triple hit','Hit + 2 charge','Instant ultimate']
+let ultimate=0,player='',best=0,triggered=0,casts=0
+const nailPower=n=>n[6]??0
+function kit(){
+const types=[...new Set(nails.map(nailPower))]
+if(types.includes(1)&&types.includes(2))types.unshift(8)
+return types
+}
+function describePower(t){
+return t===8?'♨ Steam blast · Triple hit':effects[t]+' '+powers[t]+' · '+perks[t]
+}
+function splashes(a,t,x,y){
+const symbols=['♥','🔥','❄','🌈','💎','🐈','💵','★','☁']
+let layer=document.createElement('div')
+layer.className='fx';a.append(layer)
+let w=a.clientWidth,h=a.clientHeight
+if(t===2||t===8){
+layer.style.background=t===2?'linear-gradient(#9bffff44,#60cdffbf)':'radial-gradient(#fff,#fff0)'
+}
+let count=calm?1:12
+for(let i=0;i<count;i++){
+let icon=document.createElement('div'),angle=i*Math.PI/6
+icon.textContent=symbols[t];layer.append(icon)
+const rain=[4,6,7].includes(t),cat=t===5
+let left=rain?w*Math.random():cat?-50:x,top=rain?-50:cat?h*(.45+.45*Math.random()):y
+icon.style.cssText=`position:absolute;font-size:${24+random(22)}px;color:${['#ff2871','','#e4ffff','','','','','#ffe154'][t]};left:${left}px;top:${top}px`
+let tx=rain?random(80)-40:cat?w+130:Math.cos(angle)*w*.48,ty=rain?h+120:t===1?-h*.62:cat?0:Math.sin(angle)*h*.42
+if(!calm)icon.animate([{transform:'scale(.3)'},{transform:`translate(${tx*.55}px,${ty*.5-45}px) scale(1.25)`},{transform:`translate(${tx}px,${ty}px) rotate(${cat?0:35}deg)`,opacity:0}],{duration:710,delay:i*17,fill:'both'})
+}
+setTimeout(()=>layer.remove(),940)
+}
+function finale(a,kind){
+let scene=document.createElement('div')
+scene.className='fx finale';a.append(scene)
+let banner=document.createElement('strong')
+banner.textContent=ultimates[kind];scene.append(banner)
+const w=a.clientWidth,h=a.clientHeight
+if(!calm){
+if(kind===0){
+for(let i=0;i<30;i++){
+let sheet=document.createElement('div');sheet.className='sheet';sheet.textContent='I QUIT!'
+scene.append(sheet)
+let left=random(w)-40
+sheet.animate([{transform:`translate(${left}px,-130px) rotate(-150deg)`},{transform:`translate(${left+random(90)-45}px,${h*(.5+Math.random()*.4)}px) rotate(${random(90)-45}deg)`}],{duration:690,delay:i*22,fill:'both',easing:'ease-in'})
+}
+}else if(kind===1){
+let wave=document.createElement('div');wave.className='wave';scene.append(wave)
+wave.animate([{transform:'translateY(110%) rotate(-17deg)'},{transform:'translateY(12%) rotate(9deg)'},{transform:'translateY(34%) rotate(-8deg)'}],{duration:1350,fill:'both'})
+for(let i=0;i<14;i++)burst(a,random(w),h*.76,'☕',32)
+}else{
+let stamp=document.createElement('div');stamp.className='stamp';stamp.textContent='REJECTED';scene.append(stamp)
+stamp.animate([{transform:'scale(5) rotate(12deg)',opacity:0},{transform:'scale(.81) rotate(-14deg)',opacity:1,offset:.55},{transform:'scale(1) rotate(-11deg)'}],{duration:570,fill:'both'})
+setTimeout(()=>{if(a.isConnected){thump(1.7);a.animate([{transform:'translateY(9px)'},{transform:'translateY(-5px)'},{transform:'none'}],180)}},310)
+}
+}
+;[330,440,550,660,880].forEach((f,i)=>setTimeout(()=>{if(a.isConnected)tone(f)},i*105))
+setTimeout(()=>scene.remove(),1450)
+}
+function wear(mood){
+if(!mood)return ''
+return svg(`<g stroke-width="4">
+${mood>=1?'<path d="M302 163Q330 207 305 210Q285 207 302 163Z" fill="#aeeeff"/><path d="M45 175l-21 -15m20 34l-24 2"/>':''}
+${mood>=2?'<path d="M69 116Q23 91 58 53L78 75M313 123Q370 101 348 57L327 90" fill="#5b3b46"/><path d="M69 314l-15 6 8 15 -17 5M322 299l16 9 -8 15 14 5"/>':''}
+${mood>=3?'<ellipse cx="137" cy="238" rx="32" ry="15" fill="#633071" opacity=".55" stroke="none"/><path d="M118 239l7 -9m5 12l8 -10m4 11l8 -10"/><g transform="rotate(-30 283 253)"><rect x="254" y="242" width="58" height="21" rx="9" fill="#ffe0a6"/><rect x="275" y="243" width="16" height="19" fill="#ce8955" stroke="none"/></g>':''}
+${mood>=4?'<g class="dizzy"><ellipse cx="200" cy="79" rx="155" ry="26" stroke="#fff" stroke-dasharray="14 10"/><text x="28" y="93" font-size="54" fill="#fff149">★　　 ★　　 ★</text></g><path d="M70 367l33 34 -28 -3 8 32 -27 -22" fill="#fff"/><path d="M256 234q-14 56 11 47q10 -8 -11 -47" fill="#85ddff"/>':''}
+</g>`,'0 0 400 466','wear').replace('<svg ','<svg preserveAspectRatio="xMidYMax meet" ')
+}
+function respond(actor,gesture,ux,uy,power){
+if(calm)return
+actor.getAnimations().forEach(a=>a.cancel())
+let horizontal=Math.abs(ux)>Math.abs(uy),spin=gesture==='Whirl'||gesture==='Flick'
+let s=gesture==='Hold'?.35:gesture==='Stretch'?.24:.13
+let dir=ux<0?-1:1,angle=spin?360*dir:dir*power*8
+let pose=(distance,rotation,squash)=>`translate(${ux*distance}px,${uy*distance}px) rotate(${rotation}deg) scale(${1+squash},${1-squash*.76})`
+let stretch=horizontal?s:-s
+actor.animate([{transform:'none'}, {transform:pose(27*power,angle*.35,stretch),offset:.28},{transform:pose(-11,angle*1.04,-stretch*.65),offset:.65},{transform:pose(4,angle*.99,stretch*.28),offset:.84},{transform:pose(0,spin?angle:0,0)}],{duration:spin?630:gesture==='Tap'?305:470,easing:'ease-out'})
+}
+
 function round(){
+best=triggered=casts=0
+let spinUntil=0,burning=0,points=0,charge=0,lock=false,comboWindow=950,lastGesture='Ready',lastPower='',deck=kit()
+
 window.scrollTo(0,0)
 let count=0,stage=0,combo=0,lastTime=-Infinity,prev,travel=0,ending=false,rage=false,deadline,timer,comboTimer,phase=-1
 const endless=mode===1||mode===4,office=mode===3,target=mode===0?30:mode===2?10:20
-layout(2,'<div class="room"><div class="window"></div><div class="poster">WORK<br>HARDER</div></div><div class="actor"></div><div class="bubble"></div><div class="glove">'+hands(false,0)+'</div><div class="glove right">'+hands(false,1)+'</div>',back('Nail salon')+'<h1>'+(quiet?'Slow swipes':office?'Office chaos':'Let it out!')+'</h1><p class="tip"></p><label class="meter"></label><progress max="100" value="100"></progress><div class="charge"></div><div class="combo"></div>'+next(quiet?'Soft swipe':'Scratch!')+'<button class="stop small">Finish session</button>','arena')
+layout(2,'<div class="room"><div class="window"></div><div class="poster">WORK<br>HARDER</div></div><div class="actor"></div><div class="bubble"></div><div class="glove">'+hands(false,0)+'</div><div class="glove right">'+hands(false,1)+'</div>',back('Nail salon')+'<h1>'+(quiet?'Slow swipes':office?'Office chaos':'Let it out!')+'</h1><p class="tip"></p><label class="meter"></label><progress max="100" value="100"></progress><div class="charge"></div><div class="combo"></div><div class="moveInfo"></div><button class="special" disabled>Ultimate</button><div class="gestures">Drag slowly to stretch · Flick to spin · Circle to daze · Hold to charge</div>'+next(quiet?'Soft swipe':'Scratch!')+'<button class="stop small">Finish session</button>','arena')
 let a=$('.arena'),actor=$('.actor'),gloves=[...document.querySelectorAll('.glove')]
 $('.back').onclick=studio
-$('.stop').onclick=()=>end(false)
+$('.stop').onclick=()=>end(endless&&points>=target&&!quiet)
+if(quiet)$('.gestures').textContent='Use slow strokes or tap at your own pace.'
+let special=$('.special')
+special.hidden=quiet
+special.onclick=()=>{
+if(lock||ending||charge<12)return
+if(deadline)deadline+=1450
+casts++;lock=true;charge=0;special.disabled=true;finale(a,ultimate)
+points+=6
+advance()
+setTimeout(()=>{if(!a.isConnected||ending)return;lock=false;update()},1450)
+}
+function advance(){
+if(mode===2)stage=Math.min(3,Math.floor(points/target))
+update()
+if(!endless&&points>=target*(mode===2?4:1))end(true)
+}
 function end(full){
 if(ending)return
 ending=true;clearInterval(timer);clearTimeout(comboTimer)
 if(!full)return finish(count,false)
+if(!lock){casts++;finale(a,ultimate)}
+special.disabled=true
 $('.bubble').textContent=reactions[role][4]
 a.classList.add('ultimate')
 for(let i=0;i<14;i++)burst(a,random(a.clientWidth),random(a.clientHeight),effects[collection])
 tone(660)
-setTimeout(()=>{if(a.isConnected)finish(count,true)},850)
+setTimeout(()=>{if(a.isConnected)finish(count,true)},1510)
 }
 function update(){
-let current=(id+stage)%4,remaining=Math.max(0,Math.ceil(100*(target-count+stage*target)/target))
+let current=(id+stage)%4,remaining=Math.max(0,Math.ceil(100*(target-points+stage*target)/target))
 let mood=Math.min(4,Math.floor((100-remaining)/20))
 if(phase!==stage*10+mood){
 phase=stage*10+mood
-actor.innerHTML=office?'<div class="desk">'+['🖥️','📁','☕','🖨️','📎'][mood]+'</div>':boss(current,false,false,mood)
+actor.innerHTML=office?'<div class="desk">'+['🖥️','📁','☕','🖨️','📎'][mood]+'</div>':boss(current,false,false,mood)+wear(mood)
 $('.bubble').textContent=office?['Inbox • 999 unread','Urgent paperwork','Cold coffee','Paper jam!','One last paperclip…'][mood]:[stage?opener(current):quote.trim()||opener(id),...reactions[role]][mood]
 $('.tip').textContent=(mode===2?roles[role]+' '+(stage+1)+'/4 • ':'')+(office?'Swipe the desk to clear the clutter.':(stage?rosters[role][current]:bossName.trim()||'The '+roles[role])+' • '+(endless?'Swipe as long as you like.':'Swipe or tap to release stress.'))
 }
 $('.meter').textContent=(office?'Clutter ': 'Stress ')+remaining+'%'+(mode===0?'   ·   '+(deadline?Math.max(0,Math.ceil((deadline-performance.now())/1000)):30)+'s':'')
 $('progress').value=remaining
+if(endless&&!quiet&&remaining===0)$('.stop').textContent='Finish with ultimate'
 $('.combo').textContent=quiet?count+' swipes':(rage?'⚡ RAGE MODE  ': '⚡ ')+combo+'× combo'
-$('.charge').hidden=quiet;$('.charge').style.setProperty('--power',Math.min(100,combo*16.67)+'%')
+$('.charge').hidden=quiet;$('.charge').style.setProperty('--power',charge/12*100+'%')
+$('.moveInfo').textContent=quiet?'Gentle mode':lastGesture+' · '+(lastPower||describePower(deck[0]))
+special.disabled=ending||lock||charge<12
+special.textContent=(charge>=12?'⚡ Activate ':'✦ ')+ultimates[ultimate]+(charge>=12?'':' · '+charge+'/12')
 }
 function follow(x,y){
 gloves.forEach((g,i)=>{g.style.left=x+(i?1:-1)*a.clientWidth*.13+'px';g.style.top=y+(count%2===i?0:36)+'px'})
 }
-function hit(x,y,fast=false,dx=count%2?-45:45,dy=85){
-if(ending)return
+function hit(x,y,fast=false,dx=count%2?-45:45,dy=85,gesture='Tap'){
+if(ending||lock)return
 let now=performance.now()
 if(mode===0&&!deadline){deadline=now+30000;timer=setInterval(()=>{if(!a.isConnected)return clearInterval(timer);if(performance.now()>=deadline){end(false);return}update()},250)}
-combo=now-lastTime<950?combo+1:1;lastTime=now
+combo=now-lastTime<comboWindow?combo+1:1;lastTime=now
+best=Math.max(best,combo)
+if(gesture==='Whirl')spinUntil=now+540
+if(gesture==='Whirl'||now>=spinUntil)lastGesture=gesture
+let bonus=gesture==='Hold'||gesture==='Double'||gesture==='Whirl'?2:0
+if(burning>0){points++;burning--;burst(a,x,y,'🔥',19)}
+points+=1+bonus
+charge=Math.min(12,charge+1+bonus)
+if(!quiet&&(count+1)%4===0){
+let t=deck[triggered++%deck.length]
+lastPower=describePower(t)
+splashes(a,t,x,y)
+if(t===0){points++;charge++}
+if(t===1)burning=3
+if(t===2)comboWindow=2400
+if(t===3)charge+=4
+if(t===4)points+=Math.min(4,Math.ceil(combo/3))
+if(t===5||t===8)points+=2
+if(t===6){points++;charge+=2}
+if(t===7)charge=12
+charge=Math.min(12,charge)
+}
 rage=!quiet&&combo>=6
 a.classList.toggle('rage',rage)
 clearTimeout(comboTimer)
-comboTimer=setTimeout(()=>{if(a.isConnected&&!ending){combo=0;rage=false;a.classList.remove('rage');update()}},950)
+comboTimer=setTimeout(()=>{if(a.isConnected&&!ending){combo=0;rage=false;a.classList.remove('rage');update()}},comboWindow)
 if(rage&&combo===6)[440,554,659,880].forEach((f,i)=>setTimeout(()=>{if(a.isConnected)tone(f)},70*i))
-if(!office&&[1,2].includes((id+stage)%4)&&phase%10===1&&(count-stage*target)>=target*.4)burst(a,x,y,'👓',54)
+if(!office&&[1,2].includes((id+stage)%4)&&phase%10===1&&(points-stage*target)>=target*.4)burst(a,x,y,'👓',54)
 count++;follow(x,y)
 let glove=gloves[count%2],sign=count%2?1:-1
 let length=Math.hypot(dx,dy)||1,ux=dx/length,uy=dy/length
-let power=quiet?.46:rage?1.33:fast?1.1:1
+let power=quiet?.46:bonus?1.46:rage?1.33:fast?1.1:1
 if(!calm){
 let reach=Math.min(a.clientWidth*.24,115)*power
 glove.style.zIndex=3;gloves[(count+1)%2].style.zIndex=1
@@ -695,9 +870,9 @@ let target=glove.firstChild
 target.getAnimations().forEach(animation=>animation.cancel())
 let pose=(distance,turn,scale,offset)=>({transform:`translate(${ux*reach*distance}px,${uy*reach*distance}px) rotate(${turn*sign}deg) scale(${scale})`,offset})
 target.animate([pose(0,0,1,0),pose(-.84,-22,1.14,.19),pose(.35,8,1.24,.39),pose(.82,24,1.05,.56),pose(-.05,-4,1,.85),pose(0,0,1,1)],{duration:rage?285:385,easing:'ease-out'})
-actor.getAnimations().forEach(animation=>animation.cancel())
-actor.animate([{transform:'none'},{transform:`translate(${ux*13*power}px,${uy*12*power}px) rotate(${sign*7*power}deg) scale(1.05,.91)`,offset:.26},{transform:`rotate(${-sign*3}deg) scale(.98,1.04)`,offset:.63},{transform:'none'}],{duration:310})
+if(gesture==='Whirl'||now>=spinUntil)respond(actor,quiet?'Tap':gesture,ux,uy,power)
 }
+if(gesture==='Double')slashFX(a,x,y,-ux,uy,power,1-count%2)
 slashFX(a,x,y,ux,uy,power,count%2)
 if(quiet)tone(260+count%5*45)
 else thump(power)
@@ -705,37 +880,123 @@ rustle(quiet?.14:.21)
 if(quiet||count%4===0)burst(a,x,y,effects[collection],quiet?25:30)
 if(combo===6&&!quiet)burst(a,a.clientWidth/2,y,'RAGE!',28)
 if(office)burst(a,x,y,['📄','✏️','☕','📎'][random(4)])
-if(count%target===0&&mode===2&&stage<3)stage++
-update()
-if(!endless&&count>=target*(mode===2?4:1))end(true)
+advance()
 }
 function stroke(x,y,dx,dy){
 let len=Math.hypot(dx,dy),line=document.createElement('div')
 line.className='trail';line.style.cssText=`left:${x-dx}px;top:${y-dy}px;width:${len+2}px;transform:rotate(${Math.atan2(dy,dx)}rad);color:${base(nails[count%10])}`
 a.append(line);line.animate([{opacity:1},{opacity:0}],420).onfinish=()=>line.remove()
 }
+let anchor,hold,turn=0,heading,primary
+const contacts=new Set()
 function move(e){
 if(ending||!e.isPrimary)return
-let r=a.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top
-if(x<0||x>r.width||y<0||y>r.height){prev=null;return}
+let rect=a.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top,t=e.timeStamp
+if(x<0||x>rect.width||y<0||y>rect.height){prev=null;clearTimeout(hold);return}
 follow(x,y)
 if(!a.hasPointerCapture(e.pointerId))return
-let dx=prev?x-prev.x:18,dy=prev?y-prev.y:45
-travel+=Math.hypot(dx,dy)
-if(prev)stroke(x,y,dx,dy)
-if(!prev||travel>Math.min(85,r.width*.19)){hit(x,y,!!prev&&travel/(e.timeStamp-prev.t+1)>1,prev?dx:undefined,prev?dy:undefined);travel=0}
-prev={x,y,t:e.timeStamp}
+if(!prev){anchor=prev={x,y,t};return}
+let dx=x-prev.x,dy=y-prev.y,dist=Math.hypot(dx,dy)
+if(dist<1.5)return
+travel+=dist
+if(travel>8)clearTimeout(hold)
+stroke(x,y,dx,dy)
+let angle=Math.atan2(dy,dx)
+if(heading!=null){
+let delta=Math.atan2(Math.sin(angle-heading),Math.cos(angle-heading))
+turn=Math.abs(delta)<1.45?turn+delta:0
 }
-a.onpointerdown=e=>{if(e.isPrimary){prev=null;a.setPointerCapture(e.pointerId);move(e)}}
+heading=angle
+let whirl=Math.abs(turn)>4.6
+if(whirl||travel>Math.min(74,rect.width*.16)){
+let speed=travel/Math.max(1,t-anchor.t)
+let gesture=contacts.size>1?'Double':whirl?'Whirl':speed>1.15?'Flick':speed<.36?'Stretch':Math.abs(dx)>Math.abs(dy)?'Wobble':'Bounce'
+hit(x,y,speed>1.15,x-anchor.x||dx,y-anchor.y||dy,gesture)
+if(whirl)turn=0
+travel=0;anchor={x,y,t}
+}
+prev={x,y,t}
+}
+a.onpointerdown=e=>{
+if(ending||lock)return
+contacts.add(e.pointerId);a.setPointerCapture(e.pointerId)
+if(!e.isPrimary){clearTimeout(hold);if(prev)hit(prev.x,prev.y,true,0,85,'Double');return}
+primary=e.pointerId;prev=null;travel=turn=0;heading=null;move(e)
+if(!prev)return
+hit(prev.x,prev.y)
+hold=setTimeout(()=>{if(a.isConnected&&!ending&&prev&&contacts.has(primary)){hit(prev.x,prev.y,true,0,90,'Hold')}},640)
+}
+a.onlostpointercapture=a.onpointercancel=a.onpointerup=e=>{
+contacts.delete(e.pointerId)
+if(e.pointerId===primary){clearTimeout(hold);prev=null}
+}
 a.onpointermove=move
 $('.next').onclick=()=>{let x=a.clientWidth*(.35+Math.random()*.3),y=a.clientHeight*.55;hit(x,y)}
 update()
+}
+function resultCard(count,full,zen){
+const dialog=document.createElement('dialog')
+dialog.className='cardDialog'
+dialog.innerHTML='<button class="closeCard small">Close</button><h2>My result</h2><canvas width="900" height="1040"></canvas><p>Only your nickname, game stats and a cartoon appear on this card.</p><div class="row"><a download="claw-out.png">Save PNG</a><button hidden>Share</button></div>'
+document.body.append(dialog);dialog.showModal()
+dialog.querySelector('button').onclick=()=>dialog.close()
+let url
+dialog.onclose=()=>{if(url)URL.revokeObjectURL(url);dialog.remove()}
+const canvas=dialog.querySelector('canvas'),c=canvas.getContext('2d')
+function box(x,y,w,h,fill){c.fillStyle=fill;c.strokeStyle='#211b2a';c.lineWidth=8;c.beginPath();c.roundRect(x,y,w,h,32);c.fill();c.stroke()}
+function label(str,x,y,size,max=780,color='#211b2a'){c.font='900 '+size+'px Arial';c.fillStyle=color;c.textAlign='center';c.fillText(str,x,y,max)}
+c.fillStyle='#ff99bb';c.fillRect(0,0,900,1040)
+for(let x=0;x<900;x+=23)for(let y=0;y<1040;y+=23){c.fillStyle='#ffc0d3';c.fillRect(x,y,5,5)}
+box(42,42,816,946,'#fff9eb')
+label('CLAW OUT!   /   2.0',450,115,45)
+box(86,150,728,340,'#ffdc60')
+let portrait=new Image()
+let cartoon=boss(mode===2&&full?(id+3)%4:id,true,full,0,full).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" ')
+let nickname=player.trim()||'Employee of the month'
+label(zen?'Fresh nails!':full?'Stress cleared!':'Break time!',450,580,77)
+label(nickname,450,643,44,680,'#ad2856')
+let stats=zen?['10 nails','Salon star',sets[collection]]:mode===4?[count+' swipes','Gentle mode',sets[collection]]:[count+' hits',best+'× best combo',triggered+' powers']
+stats.forEach((v,i)=>{box(82+i*248,692,235,112,['#ffb6cc','#bfaaff','#9ceac8'][i]);label(v,200+i*248,760,32,206)})
+label(zen?'Manicure complete':roles[role]+'   /   '+(casts?ultimates[ultimate]:modes[mode].split(' ·')[0]),450,874,36,700)
+label('claw-out-office.anhngx.chatgpt.site',450,944,30,690)
+function exportImage(){
+canvas.toBlob(blob=>{
+if(!blob||!dialog.open)return
+url=URL.createObjectURL(blob)
+dialog.querySelector('a').href=url
+let file=new File([blob],'claw-out.png',{type:'image/png'}),share=dialog.querySelector('.row button')
+if(navigator.canShare?.({files:[file]})){
+share.hidden=false;share.onclick=async()=>{try{await navigator.share({files:[file],title:'Claw Out! 2.0'})}catch(e){if(e.name!=='AbortError')dialog.querySelector('p').textContent='Save the PNG to share it from your device.'}}
+}
+},'image/png')
+}
+portrait.onload=()=>{if(zen){label('✦',450,395,200,280,'#ff6399')}else c.drawImage(portrait,285,154,330,330);label('✦',186,330,85);label('✦',714,330,85);exportImage()}
+portrait.onerror=()=>{label('✦',450,382,190);exportImage()}
+portrait.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cartoon)
+}
+function letter(){
+let text=[
+'I’m sorry I called a 5 p.m. meeting to ask why everyone works late. I’ve canceled the follow-up. Friday is yours.',
+'I’m sorry I called my ideas half the work. I’ll take the next deadline, the client call and the coffee run.',
+'I’m sorry I asked for tenfold growth by Tuesday. The funding is approved. You can finally close that spreadsheet.'
+]
+let paper=$('.reward')
+paper.classList.add('letter')
+paper.innerHTML='<strong>OFFICIAL APOLOGY</strong><p></p><div></div><em></em>'
+paper.querySelector('p').textContent='Dear '+(player.trim()||'teammate')+', '+text[role]
+paper.querySelector('div').textContent='✓ '+rewards[role].slice(1).join(' · ')
+paper.querySelector('em').textContent='Signed, '+(bossName.trim()||roles[role])
 }
 function finish(count,full=false){
 window.scrollTo(0,0)
 if(full){wins++;unlock();save('wins',wins)}
 let zen=mode===5
 layout(2,zen?hands():boss(mode===2&&full?(id+3)%4:id,false,true,0,full)+'<div class="tag">'+(full?['“Love my job!”','“Great teamwork!”','“Thrilled to invest!”'][role]:'OUT OF OFFICE')+'</div>' ,back('Nail salon')+'<h1>'+(zen?'Fresh nails!':full?'Stress cleared!':'Break time!')+'</h1><p>'+(zen?'Enjoy your new look.':count+' swipes • '+sets[collection])+'</p><div class="reward">'+(zen?'✦  Salon superstar':'<strong>'+rewards[role][0]+'</strong><br>✓ '+rewards[role].slice(1).join('<br>✓ '))+'</div><p>'+(full&&wins===1?'New collection • Golden Parachute<br>':'')+(full?'🏆 '+(wins>=5?'HR Wants to See You':wins>=3?'Employee of the Month':'Professional Overthinker'):'Take a breath. Enjoy the quiet.')+'</p>'+next(zen?'New manicure':'Scratch again')+'<button class="stop small">I’m feeling better</button>',zen?'hands':'celebrate')
+if(full)letter()
+if(!zen&&mode!==4)$('.form>p').textContent=count+' hits · '+best+'× best combo · '+triggered+' powers'
+$('.next').insertAdjacentHTML('beforebegin','<button class="results">View & share card</button>')
+$('.results').onclick=()=>resultCard(count,full,zen)
+if(full){$('.stop').textContent='Accept apology';$('.next').textContent='One more round'}
 $('.back').onclick=studio;$('.next').onclick=zen?studio:round;$('.stop').onclick=start
 }
 document.addEventListener('click',e=>{if(e.target.closest('button')&&!$('.arena'))tone(340)})

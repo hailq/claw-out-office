@@ -1,0 +1,1 @@
+- Do not add a build step or external dependencies; serve with `python3 -m http.server 8000`.
