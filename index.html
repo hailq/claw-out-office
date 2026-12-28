@@ -69,6 +69,7 @@ main{margin:auto auto 48px;width:min(1000px,91%);border:4px solid;border-radius:
 .actor .wear{position:absolute;width:100%;bottom:-1%;height:78%;pointer-events:none}
 .dizzy{animation:daze .9s ease-in-out infinite alternate;transform-origin:200px 79px}
 @keyframes daze{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.send{width:100%;margin-top:14px;background:#f2e7ff}
 .special,.results{width:100%;background:#ffde55;margin-top:14px;font-size:16px}
 .special:disabled{background:#fff1bc;box-shadow:none;cursor:default;transform:none}
 .powerNote,.moveInfo,.gestures{font-size:14px;line-height:1.4;margin-top:8px;overflow-wrap:anywhere}
@@ -83,8 +84,10 @@ main{margin:auto auto 48px;width:min(1000px,91%);border:4px solid;border-radius:
 .cardDialog .closeCard{float:right}
 .cardDialog p{font-size:14px;margin:10px}
 .cardDialog .row a,.cardDialog .row button{flex:1;text-decoration:none;text-align:center;color:inherit;background:#ff97ba;border:2px solid;padding:10px;border-radius:10px;margin:0}
+dialog.cardDialog .row button:not(:first-child){width:auto;margin:0;font-size:16px}
 .cardDialog button[hidden]{display:none}
 .cardDialog{padding:15px}
+.cardDialog input{font-size:14px;padding:10px}
 .personas+.row,.personas{margin-bottom:10px}
 .picker,.salon{padding:22px 7% 29px}
 .picker label,.salon label{margin:12px 0 7px}
@@ -311,7 +314,7 @@ path('M81 209Q58 65 200 65Q342 65 319 209C355 307 276 348 200 348S45 307 81 209Z
 (won?battleSmile():'')+(!done&&i!==2?'<g stroke="#d93846" stroke-width="7">'+path('M229 158Q241 159 241 147M254 147Q253 160 267 160M267 173Q254 172 254 185M241 184Q242 172 230 172')+'</g>':'')+'</g>',mini?'33 24 334 334':'0 0 400 466',mini?'':'portrait').replace('<svg ','<svg preserveAspectRatio="xMidYMax meet" ')}
 let id,bossName,nails,selected,stress,mode,quote,collection,brush,quiet=false
 const modes=['Quick Revenge · 30s','Unlimited Rage','Monday Morning · 4 rounds','Office Chaos','ASMR · Gentle sounds','Zen Salon · Nails only']
-let role=0
+let role=0,invited=false
 const roles=['Boss','Partner','Investor']
 const rosters=[
 ['Mr. Grump','Ms. Deadline','Dr. Meeting','The Credit Thief'],
@@ -354,14 +357,14 @@ function save(key,value){try{localStorage.setItem('claw-'+key,JSON.stringify(val
 let wins=read('wins',0),gallery=read('gallery',[])
 
 const polish=['#ff4787','#ec3039','#ff994b','#78e3c6','#78baff','#b385ff','#282339'],charms=['None','★','♥','✦','🎀','🔥','🦆','💎','✿','☾','♦','⚡','✚','♛','🦋','🌸','🪩','🍒','🐾','❄','✧'],shapes=['Round','Square','Pointed','Coffin','Extra long']
-function start(){ultimate=0;player='';role=0;photoBoss=photoHand=null;mode=0;quote="";collection=0;brush=false;quiet=false;id=0;bossName='Mr. Grump';nails=Array.from({length:10},()=>[0,0,0,0]);selected=-1;pick()}
+function start(e){if(e&&location.hash)history.replaceState(null,'',location.pathname+location.search);invited=false;ultimate=0;player='';role=0;photoBoss=photoHand=null;mode=0;quote="";collection=0;brush=false;quiet=false;id=0;bossName='Mr. Grump';nails=Array.from({length:10},()=>[0,0,0,0]);selected=-1;pick()}
 reset.onclick=start
 function layout(step,art,form,cls=''){
 $('.steps').innerHTML=[roles[role],'Nails',mode===5&&step?'Relax':'Scratch'].map((v,i)=>`<span class="${step===i?'on':step<i?'later':''}"><i>${step>i?'✓':i+1}</i>${v}</span>`).join('<em></em>')
 $('main').innerHTML='<section class="art '+cls+'">'+art+'</section><section class="form">'+form+'</section>'}
 const next=t=>'<button class="next">'+t+svg(path('M3 12H21M13 4L21 12L13 20'))+'</button>',back=t=>'<button class="back">← '+t+'</button>'
 function pick(){let names=rosters[role];quiet=false;window.scrollTo(0,0);
-layout(0,boss(id)+'<div class="bubble"></div><div class="tag"></div>','<h1>Pick your '+roles[role].toLowerCase()+'</h1><p>Who’s getting on your nerves today?</p><div class="row personas">'+roles.map((v,i)=>`<button class="small" aria-pressed="${role===i}">${v}</button>`).join('')+'</div><label>Avatar</label><div class="row">'+colors.map((c,i)=>`<button aria-label="${roles[role]} ${i+1}" class="avatar" style="background:${c}">${boss(i,true)}</button>`).join('')+'</div>'+photoControls(false)+'<label for="name">'+roles[role]+' name</label><input id="name" maxlength="22" placeholder="The '+roles[role]+'">'+'<details><summary>Write a custom quote</summary><input id="quote" maxlength="75" aria-label="Boss quote" placeholder="Type their favorite line…"></details><label for="player">Your nickname (optional)</label><input id="player" maxlength="20" placeholder="Employee of the month"><label for="mode">Game mode</label><select id="mode">'+options(modes,mode)+'</select>'+next('Do my nails'))
+layout(0,boss(id)+'<div class="bubble"></div><div class="tag"></div>','<h1>Pick your '+roles[role].toLowerCase()+'</h1><p>'+(invited?'A friend sent you this one. Do your nails and let it out!':'Who’s getting on your nerves today?')+'</p><div class="row personas">'+roles.map((v,i)=>`<button class="small" aria-pressed="${role===i}">${v}</button>`).join('')+'</div><label>Avatar</label><div class="row">'+colors.map((c,i)=>`<button aria-label="${roles[role]} ${i+1}" class="avatar" style="background:${c}">${boss(i,true)}</button>`).join('')+'</div>'+photoControls(false)+'<label for="name">'+roles[role]+' name</label><input id="name" maxlength="22" placeholder="The '+roles[role]+'">'+'<details><summary>Write a custom quote</summary><input id="quote" maxlength="75" aria-label="Boss quote" placeholder="Type their favorite line…"></details><label for="player">Your nickname (optional)</label><input id="player" maxlength="20" placeholder="Employee of the month"><label for="mode">Game mode</label><select id="mode">'+options(modes,mode)+'</select>'+next('Do my nails')+'<button class="send small">Send this '+roles[role].toLowerCase()+' to a friend</button>')
 $('.form').classList.add('picker');wirePhoto(false)
 document.querySelectorAll('.personas button').forEach((b,i)=>b.onclick=()=>{
 if(i===role)return
@@ -375,7 +378,7 @@ $('#mode').onchange=e=>mode=+e.target.value
 let input=$('#name');input.value=bossName
 input.oninput=()=>{$('.tag').textContent=(bossName=input.value).trim()||'The '+roles[role]};input.oninput()
 document.querySelectorAll('.avatar').forEach((el,i)=>{el.classList.toggle('chosen',!photoBoss&&id===i);el.ariaPressed=!photoBoss&&id===i;el.onclick=()=>{photoBoss=null;if(names.includes(bossName))bossName=names[i];id=i;pick()}})
-$('.next').onclick=studio}
+$('.next').onclick=studio;$('.send').onclick=sendBoss}
 const patterns=['Plain','French tip','Polka dots','Tiger','Crisscross','Ombre','Hearts']
 const layers=v=>Array.isArray(v)?v:v?[{icon:v,x:0,y:-4,size:18,angle:0,color:'#fff28a'}]:[]
 const tint=c=>/^#[a-f0-9]{6}$/i.test(c)?c:'#ffffff'
@@ -974,6 +977,42 @@ portrait.onload=()=>{if(zen){label('✦',450,395,200,280,'#ff6399')}else c.drawI
 portrait.onerror=()=>{label('✦',450,382,190);exportImage()}
 portrait.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cartoon)
 }
+function bossLink(){
+let p=new URLSearchParams({boss:role+'-'+id+'-'+mode})
+if(bossName.trim())p.set('name',bossName.trim())
+if(quote.trim())p.set('quote',quote.trim())
+return (/^http/.test(location.protocol)?location.origin+location.pathname:'https://claw-out-office.hailq.space/')+'#'+p
+}
+function receiveBoss(){
+let p=new URLSearchParams(location.hash.slice(1)),code=/^([0-2])-([0-3])-([0-5])$/.exec(p.get('boss')||'')
+if(!code)return
+document.querySelectorAll('dialog').forEach(d=>d.close())
+start()
+;[role,id,mode]=code.slice(1).map(Number)
+bossName=(p.get('name')||'').slice(0,22);quote=(p.get('quote')||'').slice(0,75);invited=true
+pick()
+}
+function sendBoss(){
+const d=document.createElement('dialog'),link=bossLink(),name=bossName.trim()||'The '+roles[role]
+d.className='cardDialog'
+d.innerHTML='<button class="closeCard small">Close</button><h2>Send this '+roles[role].toLowerCase()+'</h2><p></p><input readonly aria-label="Link to this boss"><p class="sendNote" aria-live="polite"></p><div class="row"><button class="copyLink">Copy link</button><button class="shareLink" hidden>Share</button></div>'
+document.body.append(d);d.onclose=()=>d.remove()
+const field=d.querySelector('input'),note=d.querySelector('.sendNote'),share=d.querySelector('.shareLink')
+d.querySelector('p').textContent='Your friend gets '+name+' in '+modes[mode].split(' ·')[0]+'.'
+note.textContent='The name and quote are part of the link, so anyone who has it can read them.'+(photoBoss?' Your photo is not included. They’ll see the cartoon instead.':'')
+field.value=link;field.onfocus=()=>field.select()
+d.querySelector('.closeCard').onclick=()=>d.close()
+d.querySelector('.copyLink').onclick=async()=>{
+let copied=true
+try{await navigator.clipboard.writeText(link)}catch{field.focus();field.select();copied=document.execCommand('copy')}
+note.textContent=copied?'Link copied. Paste it to a coworker you trust!':'Could not copy. Select the link above and copy it.'
+}
+if(navigator.share){
+share.hidden=false
+share.onclick=async()=>{try{await navigator.share({title:'Claw Out!',text:'Meet '+name+'. You know what to do.',url:link})}catch(e){if(e.name!=='AbortError')note.textContent='Could not open sharing. Copy the link instead.'}}
+}
+d.showModal()
+}
 function letter(){
 let text=[
 'I’m sorry I called a 5 p.m. meeting to ask why everyone works late. I’ve canceled the follow-up. Friday is yours.',
@@ -996,9 +1035,15 @@ if(full)letter()
 if(!zen&&mode!==4)$('.form>p').textContent=count+' hits · '+best+'× best combo · '+triggered+' powers'
 $('.next').insertAdjacentHTML('beforebegin','<button class="results">View & share card</button>')
 $('.results').onclick=()=>resultCard(count,full,zen)
+if(!zen){
+$('.results').insertAdjacentHTML('afterend','<button class="send small">Send this '+roles[role].toLowerCase()+' to a friend</button>')
+$('.send').onclick=sendBoss
+}
 if(full){$('.stop').textContent='Accept apology';$('.next').textContent='One more round'}
 $('.back').onclick=studio;$('.next').onclick=zen?studio:round;$('.stop').onclick=start
 }
 document.addEventListener('click',e=>{if(e.target.closest('button')&&!$('.arena'))tone(340)})
 start()
+receiveBoss()
+addEventListener('hashchange',receiveBoss)
 </script></html>
