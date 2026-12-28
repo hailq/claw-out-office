@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Send a boss to a friend with a link that carries the persona, avatar, name, quote and game mode.
+
 ## [v2.0.0](https://github.com/hailq/claw-out-office/tree/v2.0.0) — 2026-12-28
 
 - Choose a Boss, Partner or Investor, each with their own names, dialogue and rewards.

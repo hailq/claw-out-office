@@ -22,3 +22,7 @@ Choose Boss, Partner or Investor. Enter an optional nickname to personalize the 
 - A nail power fires every fourth hit in arcade modes. Select individual fingers and change their collections to mix powers. Monday Rage and Cold Resignation unlock Steam Blast together.
 - At 12 charge, activate your chosen ultimate for six extra points. Clearing the meter triggers a finale automatically. Unlimited Rage lets you keep going after the meter empties.
 - Open the result card to save a PNG or share it on compatible devices. It includes the player nickname and a preset cartoon. Uploaded photos, target names and custom quotes stay out of the card.
+
+## Send a boss
+
+Use the send button on the setup or result screen to copy or share a link. It opens the game with the same persona, avatar, name, quote and mode. The name and quote are readable in the link. Photos and your nickname are never included.
