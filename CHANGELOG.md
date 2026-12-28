@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.0.0 — Unreleased
+
+- Choose a Boss, Partner or Investor, each with their own names, dialogue and rewards.
+- Scratch with new gestures: slow drags, flicks, circles, holds and two-finger swipes.
+- Trigger nail powers every fourth hit, and mix them by giving fingers different collections.
+- Charge one of three ultimate moves: Resignation storm, Coffee tsunami or HR rejection stamp.
+- Add an optional nickname to personalize the apology letter and result card.
+- Save the result card as a PNG, or share it on compatible devices.
+- See a forced-grin portrait after a win.
+
 ## [v1.0.0](https://github.com/hailq/claw-out-office/tree/v1.0.0) — 2026-12-15
 
 First release of [Claw Out!](https://claw-out-office.anhngx.chatgpt.site)
