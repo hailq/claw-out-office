@@ -1,6 +1,6 @@
 # Claw Out!
 
-[Play the game](https://claw-out-office.anhngx.chatgpt.site)
+[Play the game](https://claw-out-office.hailq.space)
 
 A cartoon office game with a nail salon and six modes. Choose a boss, decorate all ten nails, then swipe or tap to clear the stress meter. Choose Zen Salon for a manicure without a scratch round.
 

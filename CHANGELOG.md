@@ -13,7 +13,7 @@
 
 ## [v1.0.0](https://github.com/hailq/claw-out-office/tree/v1.0.0) — 2026-12-15
 
-First release of [Claw Out!](https://claw-out-office.anhngx.chatgpt.site)
+First release of [Claw Out!](https://claw-out-office.hailq.space)
 
 - Choose a cartoon boss or crop a portrait, then customize the name and dialogue.
 - Mark five nail centers on a hand photo to create a mirrored pair of hands.
